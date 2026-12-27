@@ -1,0 +1,34 @@
+stages:
+  prepare_dataset:
+    cmd: python prepare_dataset.py
+    deps:
+      - prepare_dataset.py
+      - mlops_data/dataset
+    outs:
+      - mlops_results/dataset_split.json
+
+  train_model:
+    cmd: python train_experiment.py
+    deps:
+      - train_experiment.py
+      - mlops_data/dataset
+      - mlops_results/dataset_split.json
+    outs:
+      - mlops_models/experimental_classifier.keras
+      - mlops_results/training_history.json
+      - mlops_results/run_id.txt:
+          cache: false
+
+  evaluate_model:
+    cmd: python evaluate_model.py
+    deps:
+      - evaluate_model.py
+      - mlops_data/dataset
+      - mlops_models/experimental_classifier.keras
+      - mlops_results/dataset_split.json
+      - mlops_results/run_id.txt
+    metrics:
+      - mlops_results/evaluation_metrics.json:
+          cache: false
+    outs:
+      - mlops_results/classification_report.txt

@@ -1,0 +1,81 @@
+schema: '2.0'
+stages:
+  prepare_dataset:
+    cmd: python prepare_dataset.py
+    deps:
+    - path: mlops_data/dataset
+      hash: md5
+      md5: ba9f37786fe192f1c22a793fdb991d91.dir
+      size: 43282402
+      nfiles: 2527
+    - path: prepare_dataset.py
+      hash: md5
+      md5: ecce4956e7ac98a98e698f884a161f61
+      size: 1334
+    outs:
+    - path: mlops_results/dataset_split.json
+      hash: md5
+      md5: 1f9c724d1b09854932de0e230bb06807
+      size: 209510
+  train_model:
+    cmd: python train_experiment.py
+    deps:
+    - path: mlops_data/dataset
+      hash: md5
+      md5: ba9f37786fe192f1c22a793fdb991d91.dir
+      size: 43282402
+      nfiles: 2527
+    - path: mlops_results/dataset_split.json
+      hash: md5
+      md5: 1f9c724d1b09854932de0e230bb06807
+      size: 209510
+    - path: train_experiment.py
+      hash: md5
+      md5: a42673cb566b86f0ab245edf36f594f9
+      size: 3379
+    outs:
+    - path: mlops_models/experimental_classifier.keras
+      hash: md5
+      md5: 776011586a9863cb25a6d730bdc613b7
+      size: 11608176
+    - path: mlops_results/run_id.txt
+      hash: md5
+      md5: 80df7104791cb8deb4f06fe68c42692c
+      size: 32
+    - path: mlops_results/training_history.json
+      hash: md5
+      md5: df41cf8fc76008309a010a5c98811711
+      size: 1098
+  evaluate_model:
+    cmd: python evaluate_model.py
+    deps:
+    - path: evaluate_model.py
+      hash: md5
+      md5: 02d442500d6ec9067751898ade697988
+      size: 2704
+    - path: mlops_data/dataset
+      hash: md5
+      md5: ba9f37786fe192f1c22a793fdb991d91.dir
+      size: 43282402
+      nfiles: 2527
+    - path: mlops_models/experimental_classifier.keras
+      hash: md5
+      md5: 776011586a9863cb25a6d730bdc613b7
+      size: 11608176
+    - path: mlops_results/dataset_split.json
+      hash: md5
+      md5: 1f9c724d1b09854932de0e230bb06807
+      size: 209510
+    - path: mlops_results/run_id.txt
+      hash: md5
+      md5: 80df7104791cb8deb4f06fe68c42692c
+      size: 32
+    outs:
+    - path: mlops_results/classification_report.txt
+      hash: md5
+      md5: 337a16b4bbe91abce095049c6d15afae
+      size: 706
+    - path: mlops_results/evaluation_metrics.json
+      hash: md5
+      md5: 79698a81c78492d06454386330d1a92b
+      size: 198
