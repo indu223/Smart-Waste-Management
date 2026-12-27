@@ -10,3 +10,8 @@ __pycache__/
 *.sqlite3
 uploads/
 backend/uploads/
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
